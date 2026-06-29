@@ -1,0 +1,16 @@
+# Blackwell (B200 / sm_100) adapted env for GEN3C inference.
+# Differs from cosmos-predict1.yaml: CUDA toolkit 12.4 -> 12.8 so nvcc can emit sm_100 kernels.
+# conda env create --file cosmos-predict1-b200.yaml
+name: cosmos-predict1
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip=25.0
+  - cmake
+  - ninja
+  - gcc=12.4.0
+  - gxx=12.4.0
+  - cuda=12.8
+  - cuda-nvcc=12.8
+  - cuda-toolkit=12.8

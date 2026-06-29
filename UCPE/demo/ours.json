@@ -1,0 +1,86 @@
+[
+  {
+    "pose_path": "data/UCPE/PanShot/pose-test/HTdKkiu771g-3-0-staticfrozen_0.npy",
+    "x_fov": 100.0,
+    "xi": 0.0,
+    "caption": "A rocket launching with bright engine exhaust and billowing smoke against a clear blue sky, cinematic",
+    "_tag": "rocket_static"
+  },
+  {
+    "pose_path": "data/UCPE/PanShot/pose-test/1jVPI3bNCBc-5-0-no_rot_aug_0.npy",
+    "x_fov": 100.0,
+    "xi": 0.0,
+    "caption": "A rocket launching with bright engine exhaust and billowing smoke against a clear blue sky, cinematic",
+    "_tag": "rocket_turn"
+  },
+  {
+    "pose_path": "data/UCPE/PanShot/pose-test/aQVLCO-OOqM-11-1-no_rot_aug_0.npy",
+    "x_fov": 100.0,
+    "xi": 0.0,
+    "caption": "A rocket launching with bright engine exhaust and billowing smoke against a clear blue sky, cinematic",
+    "_tag": "rocket_orbit"
+  },
+  {
+    "pose_path": "data/UCPE/PanShot/pose-test/HTdKkiu771g-3-0-staticfrozen_0.npy",
+    "x_fov": 100.0,
+    "xi": 0.0,
+    "caption": "Clear water being poured from a glass pitcher into a glass on a wooden deck, sunny green garden background, cinematic",
+    "_tag": "water_static"
+  },
+  {
+    "pose_path": "data/UCPE/PanShot/pose-test/1jVPI3bNCBc-5-0-no_rot_aug_0.npy",
+    "x_fov": 100.0,
+    "xi": 0.0,
+    "caption": "Clear water being poured from a glass pitcher into a glass on a wooden deck, sunny green garden background, cinematic",
+    "_tag": "water_turn"
+  },
+  {
+    "pose_path": "data/UCPE/PanShot/pose-test/aQVLCO-OOqM-11-1-no_rot_aug_0.npy",
+    "x_fov": 100.0,
+    "xi": 0.0,
+    "caption": "Clear water being poured from a glass pitcher into a glass on a wooden deck, sunny green garden background, cinematic",
+    "_tag": "water_orbit"
+  },
+  {
+    "pose_path": "data/UCPE/PanShot/pose-test/HTdKkiu771g-3-0-staticfrozen_0.npy",
+    "x_fov": 100.0,
+    "xi": 0.0,
+    "caption": "A busy New York City street with pedestrians crossing, historic stone buildings, green bike lane, summer daytime, cinematic",
+    "_tag": "street_static"
+  },
+  {
+    "pose_path": "data/UCPE/PanShot/pose-test/1jVPI3bNCBc-5-0-no_rot_aug_0.npy",
+    "x_fov": 100.0,
+    "xi": 0.0,
+    "caption": "A busy New York City street with pedestrians crossing, historic stone buildings, green bike lane, summer daytime, cinematic",
+    "_tag": "street_turn"
+  },
+  {
+    "pose_path": "data/UCPE/PanShot/pose-test/aQVLCO-OOqM-11-1-no_rot_aug_0.npy",
+    "x_fov": 100.0,
+    "xi": 0.0,
+    "caption": "A busy New York City street with pedestrians crossing, historic stone buildings, green bike lane, summer daytime, cinematic",
+    "_tag": "street_orbit"
+  },
+  {
+    "pose_path": "data/UCPE/PanShot/pose-test/HTdKkiu771g-3-0-staticfrozen_0.npy",
+    "x_fov": 100.0,
+    "xi": 0.0,
+    "caption": "A futuristic sci-fi city with sleek spaceships and flying vehicles, towering metallic buildings, cinematic",
+    "_tag": "city_static"
+  },
+  {
+    "pose_path": "data/UCPE/PanShot/pose-test/1jVPI3bNCBc-5-0-no_rot_aug_0.npy",
+    "x_fov": 100.0,
+    "xi": 0.0,
+    "caption": "A futuristic sci-fi city with sleek spaceships and flying vehicles, towering metallic buildings, cinematic",
+    "_tag": "city_turn"
+  },
+  {
+    "pose_path": "data/UCPE/PanShot/pose-test/aQVLCO-OOqM-11-1-no_rot_aug_0.npy",
+    "x_fov": 100.0,
+    "xi": 0.0,
+    "caption": "A futuristic sci-fi city with sleek spaceships and flying vehicles, towering metallic buildings, cinematic",
+    "_tag": "city_orbit"
+  }
+]

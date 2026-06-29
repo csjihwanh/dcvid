@@ -1,0 +1,16 @@
+{
+  "name": "rot_r0",
+  "model_mode": "forward_dynamics",
+  "domain_name": "camera_pose",
+  "view_point": "ego_view",
+  "action_path": "/NHNHOME/WORKSPACE/26moe001_D/csjihwanh/dcvid/cosmos-framework/dcvid_camera/trajectories/rot_r0.json",
+  "action_chunk_size": 60,
+  "vision_path": "/NHNHOME/WORKSPACE/26moe001_D/csjihwanh/dcvid/cosmos/inputs/rocket.png",
+  "prompt": "A rocket launching with bright engine exhaust and billowing smoke against a clear blue sky, cinematic",
+  "fps": 30,
+  "image_size": 480,
+  "guidance": 1.0,
+  "shift": 5.0,
+  "num_steps": 15,
+  "seed": 0
+}

@@ -1,0 +1,78 @@
+# ===== dcvid root .gitignore =====
+# Goal: commit code/scripts/configs, exclude heavy artifacts.
+
+# --- Python / environments ---
+**/.venv/
+**/venv/
+**/env/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.ipynb_checkpoints/
+
+# --- Caches / logs / runtime ---
+.cache_exec/
+**/.cache/
+**/wandb/
+**/_train_logs/
+**/logs/
+*.log
+*.pid
+
+# --- Model weights / checkpoints ---
+**/ckpts/
+**/checkpoints/
+**/pretrained/
+**/pretrained_models/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.h5
+*.pkl
+*.msgpack
+*.gguf
+
+# --- Datasets / archives / large arrays ---
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.npy
+*.npz
+
+# --- Media ---
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# --- Outputs / generated results ---
+**/out/
+**/output/
+**/outputs/
+**/output_camera_example/
+**/results/
+
+# --- Large dataset clones (data, not code) ---
+dynpose-100k/dynpose_100k/
+dynpose-100k/dynpose_100k.zip
+dynpose-100k/Panda-70M/
+DynamicVerse/dynpose-100k/
+
+# --- Heavy media / rendered assets (upstream demo material) ---
+*.exr
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+*.pdf
+*.psd

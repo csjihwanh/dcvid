@@ -1,0 +1,16 @@
+{
+  "name": "cosmos3_street_orbit",
+  "model_mode": "forward_dynamics",
+  "domain_name": "camera_pose",
+  "view_point": "ego_view",
+  "action_path": "/NHNHOME/WORKSPACE/26moe001_D/csjihwanh/dcvid/cosmos-framework/dcvid_camera/trajectories/orbit.json",
+  "action_chunk_size": 60,
+  "vision_path": "/NHNHOME/WORKSPACE/26moe001_D/csjihwanh/dcvid/cosmos/inputs/street.png",
+  "prompt": "A busy New York City street with pedestrians crossing, historic stone buildings, green bike lane, summer daytime, cinematic",
+  "fps": 30,
+  "image_size": 480,
+  "guidance": 1.0,
+  "shift": 5.0,
+  "num_steps": 30,
+  "seed": 0
+}
