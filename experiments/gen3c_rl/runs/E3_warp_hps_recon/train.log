@@ -1,0 +1,53 @@
+{"iter": 0, "mode": "recon", "clip": "celebv_aBGpbCaRXt0_3.mp4", "recon_loss": 0.296875, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 1, "mode": "recon", "clip": "mixkit_sea_mixkit-rocks-on-the-shore-of-a-beach-surrounded-by-water-50162_001.mp4", "recon_loss": 0.546875, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 2, "mode": "recon", "clip": "IPCABqiU9Eg_33_20to129.mp4", "recon_loss": 0.11572265625, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 3, "item": "celebv_TmdzJyoeQls_3.mp4", "traj": "clockwise", "R_hps_mean": -2.6566486110289893, "R_geo_mean": null, "R_hps_max": -2.4291171431541443, "loss": -0.006561279296875, "gen_s": 585.8, "n_terms": 24, "world": 1}
+{"iter": 4, "item": "IPyLIvuThZA_6_24to138.mp4", "traj": "zoom_in", "R_hps_mean": 2.117116610830029, "R_geo_mean": null, "R_hps_max": 2.849055055528879, "loss": 0.000152587890625, "gen_s": 583.4, "n_terms": 24, "world": 1}
+{"iter": 5, "item": "J5x1xMLvPJY_16_18to624.mp4", "traj": "left", "R_hps_mean": -3.257238144055009, "R_geo_mean": null, "R_hps_max": -2.3764804005622864, "loss": -0.00146484375, "gen_s": 590.2, "n_terms": 24, "world": 1}
+{"iter": 6, "item": "J5x1xMLvPJY_16_18to624.mp4", "traj": "left", "R_hps_mean": -2.9205294406662383, "R_geo_mean": null, "R_hps_max": -2.6668351888656616, "loss": -0.01007080078125, "gen_s": 585.1, "n_terms": 24, "world": 1}
+{"iter": 7, "mode": "recon", "clip": "celebv_TmdzJyoeQls_3.mp4", "recon_loss": 0.08642578125, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 8, "mode": "recon", "clip": "07x4NGafw2Q_1_23to699.mp4", "recon_loss": 0.050048828125, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 9, "item": "celebv_j-2FJKOuPzA_152_0.mp4", "traj": "left", "R_hps_mean": 1.47694360340635, "R_geo_mean": null, "R_hps_max": 2.4576709270477295, "loss": 0.00860595703125, "gen_s": 585.6, "n_terms": 24, "world": 1}
+{"iter": 10, "mode": "recon", "clip": "IPCABqiU9Eg_33_20to129.mp4", "recon_loss": 0.1962890625, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 11, "item": "celebv_aBGpbCaRXt0_3.mp4", "traj": "clockwise", "R_hps_mean": -0.35021133969227475, "R_geo_mean": null, "R_hps_max": 0.02073519676923752, "loss": -0.000244140625, "gen_s": 585.1, "n_terms": 24, "world": 1}
+{"iter": 12, "item": "celebv_j-2FJKOuPzA_152_0.mp4", "traj": "left", "R_hps_mean": 1.1679262463003397, "R_geo_mean": null, "R_hps_max": 2.8733375668525696, "loss": 0.00250244140625, "gen_s": 585.2, "n_terms": 24, "world": 1}
+{"iter": 13, "item": "EOXcr6_4BWw_92_21to184.mp4", "traj": "zoom_out", "R_hps_mean": 2.7003479320555925, "R_geo_mean": null, "R_hps_max": 3.068590998649597, "loss": 0.0036535263061523438, "gen_s": 584.3, "n_terms": 24, "world": 1}
+{"iter": 14, "item": "pixabay_National_Parks_134415_001.mp4", "traj": "zoom_in", "R_hps_mean": -1.594470039010048, "R_geo_mean": null, "R_hps_max": -0.9917478263378143, "loss": 0.006072998046875, "gen_s": 585.4, "n_terms": 24, "world": 1}
+{"iter": 15, "mode": "recon", "clip": "IPyLIvuThZA_6_24to138.mp4", "recon_loss": 0.040771484375, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 16, "item": "IPCABqiU9Eg_33_20to129.mp4", "traj": "right", "R_hps_mean": -1.597277080019315, "R_geo_mean": null, "R_hps_max": -0.7362733036279678, "loss": 0.00762939453125, "gen_s": 585.7, "n_terms": 24, "world": 1}
+{"iter": 17, "item": "celebv_j-2FJKOuPzA_152_0.mp4", "traj": "left", "R_hps_mean": 0.8135972749441862, "R_geo_mean": null, "R_hps_max": 2.6979359462857246, "loss": 0.0032958984375, "gen_s": 584.9, "n_terms": 24, "world": 1}
+{"iter": 18, "mode": "recon", "clip": "celebv_TmdzJyoeQls_3.mp4", "recon_loss": 0.06640625, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 19, "mode": "recon", "clip": "J5x1xMLvPJY_16_18to624.mp4", "recon_loss": 0.06298828125, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 20, "mode": "recon", "clip": "pixabay_natural_wonders_natural_wonders_2077018_009.mp4", "recon_loss": 1.125, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 21, "item": "pixabay_National_Parks_134415_001.mp4", "traj": "zoom_in", "R_hps_mean": -1.318978884567817, "R_geo_mean": null, "R_hps_max": -0.6849803701043129, "loss": 0.007171630859375, "gen_s": 585.0, "n_terms": 24, "world": 1}
+{"iter": 22, "mode": "recon", "clip": "celebv_TmdzJyoeQls_3.mp4", "recon_loss": 0.0654296875, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 23, "item": "celebv_TMGcgzR4le8_0.mp4", "traj": "left", "R_hps_mean": 0.2083176945646604, "R_geo_mean": null, "R_hps_max": 0.7537219896912575, "loss": 0.00543212890625, "gen_s": 584.2, "n_terms": 24, "world": 1}
+{"iter": 24, "mode": "recon", "clip": "celebv_TMGcgzR4le8_0.mp4", "recon_loss": 0.1318359375, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 25, "item": "pixabay_natural_wonders_natural_wonders_2077018_009.mp4", "traj": "counterclockwise", "R_hps_mean": -5.85028621306022, "R_geo_mean": null, "R_hps_max": -3.71829454600811, "loss": 0.003692626953125, "gen_s": 589.3, "n_terms": 24, "world": 1}
+{"iter": 26, "item": "07x4NGafw2Q_1_23to699.mp4", "traj": "counterclockwise", "R_hps_mean": 3.4656520734230676, "R_geo_mean": null, "R_hps_max": 4.107144340872765, "loss": -0.0138092041015625, "gen_s": 585.5, "n_terms": 24, "world": 1}
+{"iter": 27, "item": "celebv_TmdzJyoeQls_3.mp4", "traj": "clockwise", "R_hps_mean": -2.0915342066437006, "R_geo_mean": null, "R_hps_max": -1.880997322499752, "loss": 0.0098876953125, "gen_s": 584.3, "n_terms": 24, "world": 1}
+{"iter": 28, "item": "IPCABqiU9Eg_33_20to129.mp4", "traj": "right", "R_hps_mean": -1.0054590435077746, "R_geo_mean": null, "R_hps_max": -0.34908921271562576, "loss": 0.001617431640625, "gen_s": 585.9, "n_terms": 24, "world": 1}
+{"iter": 29, "mode": "recon", "clip": "EOXcr6_4BWw_92_21to184.mp4", "recon_loss": 0.083984375, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 30, "item": "pixabay_natural_wonders_natural_wonders_2077018_009.mp4", "traj": "counterclockwise", "R_hps_mean": -5.946714483822386, "R_geo_mean": null, "R_hps_max": -3.7770842500030994, "loss": 0.00146484375, "gen_s": 588.9, "n_terms": 24, "world": 1}
+{"iter": 31, "item": "ASh9Jg-WlHI_35_0to1526.mp4", "traj": "right", "R_hps_mean": 0.3615661735335986, "R_geo_mean": null, "R_hps_max": 0.6625820100307465, "loss": 0.004638671875, "gen_s": 585.1, "n_terms": 24, "world": 1}
+{"iter": 32, "item": "EOXcr6_4BWw_92_21to184.mp4", "traj": "zoom_out", "R_hps_mean": 3.80489571330448, "R_geo_mean": null, "R_hps_max": 4.812131255865097, "loss": -0.0076904296875, "gen_s": 584.3, "n_terms": 24, "world": 1}
+{"iter": 33, "item": "0OSTdEsQ8Nk_0_167to373.mp4", "traj": "right", "R_hps_mean": 4.45479785092175, "R_geo_mean": null, "R_hps_max": 4.9788978099823, "loss": -0.0031585693359375, "gen_s": 585.4, "n_terms": 24, "world": 1}
+{"iter": 34, "item": "mixkit_sea_mixkit-rocks-on-the-shore-of-a-beach-surrounded-by-water-50162_001.mp4", "traj": "counterclockwise", "R_hps_mean": -7.17862568795681, "R_geo_mean": null, "R_hps_max": -5.873446196317673, "loss": 0.007232666015625, "gen_s": 584.9, "n_terms": 24, "world": 1}
+{"iter": 35, "mode": "recon", "clip": "pixabay_Forest_Trails_120448_014.mp4", "recon_loss": 0.359375, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 36, "mode": "recon", "clip": "0OSTdEsQ8Nk_0_167to373.mp4", "recon_loss": 0.058837890625, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 37, "mode": "recon", "clip": "pixabay_National_Parks_134415_001.mp4", "recon_loss": 0.09326171875, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 38, "item": "0OSTdEsQ8Nk_0_167to373.mp4", "traj": "right", "R_hps_mean": 4.454358971988161, "R_geo_mean": null, "R_hps_max": 4.8376345336437225, "loss": -0.001800537109375, "gen_s": 584.9, "n_terms": 24, "world": 1}
+{"iter": 39, "item": "pixabay_Forest_Trails_120448_014.mp4", "traj": "zoom_out", "R_hps_mean": 2.2858205791562796, "R_geo_mean": null, "R_hps_max": 3.0869705229997635, "loss": 0.00567626953125, "gen_s": 584.5, "n_terms": 24, "world": 1}
+{"iter": 40, "item": "1zDe6kh61rc_3_17to193.mp4", "traj": "down", "R_hps_mean": 3.420867300281922, "R_geo_mean": null, "R_hps_max": 3.8188217133283615, "loss": -0.0023040771484375, "gen_s": 594.6, "n_terms": 24, "world": 1}
+{"iter": 41, "mode": "recon", "clip": "pixabay_natural_wonders_natural_wonders_4762969_007.mp4", "recon_loss": 0.419921875, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 42, "item": "celebv_rrMvGHoW7aw_0.mp4", "traj": "right", "R_hps_mean": -0.46008293330669403, "R_geo_mean": null, "R_hps_max": 0.46771005541086197, "loss": -0.01287841796875, "gen_s": 585.2, "n_terms": 24, "world": 1}
+{"iter": 43, "item": "pixabay_mountains_videos_103078_003.mp4", "traj": "counterclockwise", "R_hps_mean": -4.127408924202125, "R_geo_mean": null, "R_hps_max": -2.8453820794820786, "loss": 0.00982666015625, "gen_s": 583.7, "n_terms": 24, "world": 1}
+{"iter": 44, "item": "Da8-QfGemgo_45_0to101.mp4", "traj": "clockwise", "R_hps_mean": -2.610335974022746, "R_geo_mean": null, "R_hps_max": 1.1175074614584446, "loss": -0.0069580078125, "gen_s": 584.1, "n_terms": 24, "world": 1}
+{"iter": 45, "item": "celebv_Q9B0pFDCviw_65.mp4", "traj": "right", "R_hps_mean": -0.2875082138925791, "R_geo_mean": null, "R_hps_max": 0.3122466094791889, "loss": 0.0035400390625, "gen_s": 589.2, "n_terms": 24, "world": 1}
+{"iter": 46, "mode": "recon", "clip": "pixabay_natural_wonders_natural_wonders_856896_018.mp4", "recon_loss": 0.42578125, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 47, "mode": "recon", "clip": "celebv_z40o1m1kHoc_0.mp4", "recon_loss": 0.055419921875, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 48, "mode": "recon", "clip": "0D5Ut_ZJm14_33_24to223.mp4", "recon_loss": 0.05517578125, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 49, "mode": "recon", "clip": "pixabay_mountains_videos_119044_018.mp4", "recon_loss": 0.1484375, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 50, "item": "1YosxT9R9yY_67_72to706.mp4", "traj": "counterclockwise", "R_hps_mean": 2.360857912028829, "R_geo_mean": null, "R_hps_max": 2.676900126039982, "loss": 0.0069580078125, "gen_s": 589.6, "n_terms": 24, "world": 1}
+{"iter": 51, "mode": "recon", "clip": "celebv_1jBw6N-B6Gs_0.mp4", "recon_loss": 0.06396484375, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
+{"iter": 52, "mode": "recon", "clip": "celebv_XAw8Qpr0NK0_0.mp4", "recon_loss": 0.265625, "R_hps_mean": null, "R_geo_mean": null, "world": 1}
