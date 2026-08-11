@@ -1,0 +1,240 @@
+{
+  "graph": "L_final -> Wan(completion) -> A -> warp -> VGGT -> V_mid -> Wan(gen) -> LoRA",
+  "config": {
+    "index": "/home/jovyan/data-1/csjihwanh/reshoot-pilot/data_index/high_camera_val.json",
+    "sample": 0,
+    "frames": 17,
+    "height": 224,
+    "width": 448,
+    "mid_steps": 2,
+    "lora_rank": 16,
+    "sigma": 1.1,
+    "splat_radius": 2,
+    "min_coverage": 0.25,
+    "out": "/home/jovyan/data-1/csjihwanh/reshoot-pilot/outputs/stage_de",
+    "skip_backward": false
+  },
+  "window": {
+    "clip_id": "DAVIS/bmx-bumps",
+    "start": 0,
+    "motion_score": 0.024718670736122765,
+    "d_rot_deg": 1.3712111711502075,
+    "d_trans_norm": 0.0007865205174935872,
+    "caption": "Under bright natural light, a BMX cyclist in protective gear rides with precision on an outdoor track. The sandy terrain features mounds and fencing, while banners and greenery suggest a recreational or competitive setting. The cyclist maintains a steady speed, navigating the undulating course with curved movements and executing jumps over small hills. Centered in the scene, they demonstrate agility and control, closely interacting with their bike as they follow the track's contours. The environment remains static, highlighting the dynamic motion of the cyclist and bicycle within a structured outdoor space."
+  },
+  "loss_final": 0.7093561887741089,
+  "anchor_coverage": 0.3395935297012329,
+  "retarget_frame0_identity": {
+    "dR": 1.1920928955078125e-07,
+    "dt": 1.899024937301874e-09
+  },
+  "gradients": [
+    {
+      "name": "dL/d h_A (cond. embedding)",
+      "shape": [
+        1,
+        3072,
+        5,
+        7,
+        14
+      ],
+      "requires_grad": true,
+      "status": "ok",
+      "absmean": 0.0001868105900939554,
+      "absmax": 0.0164794921875,
+      "norm": 0.4116031229496002,
+      "nonzero_pct": 99.93230700492859,
+      "finite_pct": 100.0
+    },
+    {
+      "name": "dL/d z_A (anchor latent)",
+      "shape": [
+        48,
+        5,
+        14,
+        28
+      ],
+      "requires_grad": true,
+      "status": "ok",
+      "absmean": 1.1823864042526111e-05,
+      "absmax": 0.000545501708984375,
+      "norm": 0.005765845533460379,
+      "nonzero_pct": 100.0,
+      "finite_pct": 100.0
+    },
+    {
+      "name": "dL/d A (anchor RGB)",
+      "shape": [
+        17,
+        3,
+        224,
+        448
+      ],
+      "requires_grad": true,
+      "status": "ok",
+      "absmean": 2.019752537307795e-05,
+      "absmax": 0.001983642578125,
+      "norm": 0.07850223779678345,
+      "nonzero_pct": 99.98520612716675,
+      "finite_pct": 100.0
+    },
+    {
+      "name": "dL/d alpha (coverage)",
+      "shape": [
+        17,
+        224,
+        448
+      ],
+      "requires_grad": true,
+      "status": "ok",
+      "absmean": 1.4680089144292197e-08,
+      "absmax": 4.2343137465650216e-05,
+      "norm": 0.00032963795820251107,
+      "nonzero_pct": 0.8272058330476284,
+      "finite_pct": 99.99999403953552
+    },
+    {
+      "name": "dL/d projected uv",
+      "shape": [
+        100352,
+        2
+      ],
+      "requires_grad": true,
+      "status": "ok",
+      "absmean": 5.1339242190806544e-08,
+      "absmax": 4.362759864307009e-05,
+      "norm": 0.0003518023295328021,
+      "nonzero_pct": 34.61403846740723,
+      "finite_pct": 99.99999403953552
+    },
+    {
+      "name": "dL/d world points",
+      "shape": [
+        17,
+        224,
+        448,
+        3
+      ],
+      "requires_grad": true,
+      "status": "ok",
+      "absmean": 4.7938807256286964e-05,
+      "absmax": 0.06589595973491669,
+      "norm": 0.47533079981803894,
+      "nonzero_pct": 94.11764740943909,
+      "finite_pct": 100.0
+    },
+    {
+      "name": "dL/d VGGT depth",
+      "shape": [
+        17,
+        224,
+        448
+      ],
+      "requires_grad": true,
+      "status": "ok",
+      "absmean": 3.0381418127944926e-06,
+      "absmax": 0.0008457874646410346,
+      "norm": 0.012616854161024094,
+      "nonzero_pct": 94.11764144897461,
+      "finite_pct": 99.99999403953552
+    },
+    {
+      "name": "dL/d VGGT pose_enc",
+      "shape": [
+        1,
+        17,
+        9
+      ],
+      "requires_grad": true,
+      "status": "ok",
+      "absmean": 0.06180649250745773,
+      "absmax": 0.8829739689826965,
+      "norm": 1.720464825630188,
+      "nonzero_pct": 94.11764740943909,
+      "finite_pct": 100.0
+    },
+    {
+      "name": "dL/d V_mid  <-- MILESTONE",
+      "shape": [
+        17,
+        3,
+        224,
+        448
+      ],
+      "requires_grad": true,
+      "status": "ok",
+      "absmean": 3.841726356768049e-05,
+      "absmax": 0.008004051633179188,
+      "norm": 0.25273022055625916,
+      "nonzero_pct": 100.0,
+      "finite_pct": 100.0
+    },
+    {
+      "name": "dL/d first-Wan output latent",
+      "shape": [
+        48,
+        5,
+        14,
+        28
+      ],
+      "requires_grad": true,
+      "status": "ok",
+      "absmean": 0.00013601843966171145,
+      "absmax": 0.006378173828125,
+      "norm": 0.07633527368307114,
+      "nonzero_pct": 100.0,
+      "finite_pct": 100.0
+    },
+    {
+      "name": "dL/d LoRA (shared)",
+      "shape": [
+        16,
+        3072
+      ],
+      "requires_grad": true,
+      "status": "ok",
+      "absmean": 2.0612864318536595e-05,
+      "absmax": 0.017704486846923828,
+      "norm": 0.2890021800994873,
+      "nonzero_pct": 49.98711049556732,
+      "finite_pct": 100.0
+    },
+    {
+      "name": "dL/d adapter",
+      "shape": [
+        3072,
+        49,
+        1,
+        2,
+        2
+      ],
+      "requires_grad": true,
+      "status": "ok",
+      "absmean": 0.03240633010864258,
+      "absmax": 0.86328125,
+      "norm": 44.82893371582031,
+      "nonzero_pct": 100.0,
+      "finite_pct": 100.0
+    }
+  ],
+  "ablation_detached_anchor": {
+    "record": {
+      "name": "dL/d V_mid (anchor detached)",
+      "shape": [
+        17,
+        3,
+        224,
+        448
+      ],
+      "requires_grad": true,
+      "status": "NO GRAD"
+    },
+    "attached_norm": 0.25273022055625916,
+    "detached_norm": 0.0,
+    "collapsed": true
+  },
+  "peak_gpu_gb": 87.060163072,
+  "success_dL_dVmid_nonzero": true,
+  "success_lora_grad_nonzero": true,
+  "passed": true
+}

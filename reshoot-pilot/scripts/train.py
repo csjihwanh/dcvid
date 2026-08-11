@@ -1,7 +1,11 @@
 """Pilot training: setting1_final_only and setting2_mixed_mid_final (sections 15-20).
 
-    CUDA_VISIBLE_DEVICES=0,1 python scripts/train.py --setting 1
-    CUDA_VISIBLE_DEVICES=2,3 python scripts/train.py --setting 2
+    CUDA_VISIBLE_DEVICES=0,1 torchrun --nproc_per_node=2 --master_port=29521 \
+        scripts/train.py --setting 1
+    CUDA_VISIBLE_DEVICES=2,3 torchrun --nproc_per_node=2 --master_port=29522 \
+        scripts/train.py --setting 2
+
+(Plain `python` would start a single process and leave the second GPU idle.)
 
 Setting 1 runs only HIGH steps. Setting 2 runs the SAME HIGH sequence, byte for byte,
 with LOW steps interleaved -- so the intervention is purely the added intermediate
@@ -27,8 +31,8 @@ import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from rsp.dynamicverse import load_cameras, load_rgb  # noqa: E402
-from rsp.geometry import FrozenVGGT, target_trajectory  # noqa: E402
+from rsp.dynamicverse import load_cameras, load_depth, load_rgb  # noqa: E402
+from rsp.geometry import FrozenVGGT, metric_to_vggt_scale, target_trajectory  # noqa: E402
 from rsp.pipeline import ReshootPipeline  # noqa: E402
 from rsp.warp import render_anchor, unproject_to_world  # noqa: E402
 from rsp.wan_backbone import lora_parameters  # noqa: E402
@@ -135,16 +139,23 @@ class Trainer:
         loss, meta = self.pipe.flow_loss(clean, ctx, seed=self.step)
         return loss, {"loss_mid": float(loss), "sigma": meta["sigma"]}
 
-    def high_step(self, win):
-        """Full chain; L_final only. Section 8-13."""
+    def high_step(self, win, high_idx: int):
+        """Full chain; L_final only. Section 8-13.
+
+        `high_idx` (not self.step) seeds the sampler and the flow loss. self.step
+        counts LOW steps too, so seeding from it would give Setting 1 seeds 1,2,3...
+        and Setting 2 seeds 2,4,6... -- different noise and sigma on the very steps
+        section 17 requires to be identical across the two runs.
+        """
         a = self.args
+        seed = a.seed + high_idx
         gt, E_gt = self.batch(win)
         ctx = self.pipe.encode_text([win["caption"]])
         lat_shape = self.pipe.latent_shape(a.frames, a.height, a.width)
 
         img_lat = self.pipe.encode_video(gt[:1].repeat(a.frames, 1, 1, 1)).detach()
         mid_lat = self.pipe.differentiable_sample(img_lat, ctx, lat_shape, steps=a.mid_steps,
-                                                  seed=self.step)
+                                                  seed=seed)
         v_mid = self.pipe.decode_latent(mid_lat)
         v_mid.retain_grad()
 
@@ -153,8 +164,11 @@ class Trainer:
         depth.retain_grad()
         world = unproject_to_world(depth, extr, intr)
 
-        R_new, t_new = target_trajectory(E_gt.to(world.dtype),
-                                         extr.detach().to(E_gt.dtype).float())
+        # metres -> VGGT units, and no detach on E_0^VGGT (see rsp.geometry)
+        depth_dv = load_depth(win["path"], win["frames"][: a.frames]).to(self.dev)
+        s_scale = metric_to_vggt_scale(depth, depth_dv)
+        R_new, t_new = target_trajectory(E_gt.to(world.dtype), extr.to(world.dtype),
+                                         trans_scale=s_scale.to(world.dtype))
         A, alpha, _ = render_anchor(v_mid, world, R_new.to(world.dtype), t_new.to(world.dtype),
                                     intr, sigma=a.sigma, radius=a.splat_radius)
         coverage = alpha.mean()
@@ -163,7 +177,7 @@ class Trainer:
         a_lat = F.interpolate(alpha[None, None].float(), size=tuple(z_a.shape[-3:]),
                               mode="trilinear", align_corners=False)[0]
         gt_lat = self.pipe.encode_video(gt).detach()
-        loss, meta = self.pipe.flow_loss(gt_lat, ctx, seed=self.step,
+        loss, meta = self.pipe.flow_loss(gt_lat, ctx, seed=seed,
                                          anchor=z_a[None], anchor_alpha=a_lat[None])
         self._last = {"v_mid": v_mid, "depth": depth}
         cov = float(coverage)
@@ -174,7 +188,8 @@ class Trainer:
         return loss, {"loss_final": float(loss), "sigma": meta["sigma"],
                       "anchor_coverage": cov,
                       "low_coverage": int(cov < self.args.min_coverage),
-                      "camera_motion_score": win["motion_score"]}
+                      "camera_motion_score": win["motion_score"],
+                      "vggt_metric_scale": float(s_scale)}
 
     # ------------------------------------------------------------------ loop
 
@@ -214,7 +229,7 @@ class Trainer:
             ho = self.order["high_index_order"]
             win = self.high[ho[(h * self.world_size + self.rank) % len(ho)]]
             torch.cuda.reset_peak_memory_stats()
-            loss, log = self.high_step(win)
+            loss, log = self.high_step(win, h)
             self.opt.zero_grad(set_to_none=True)
             loss.backward()
             allreduce_grads(self.params, self.world_size)
@@ -229,6 +244,8 @@ class Trainer:
             peak["high"] = max(peak["high"], torch.cuda.max_memory_allocated() / 1e9)
             self.log({"step_type": 1, **log, "peak_gb": peak["high"]})
 
+            if a.val_every and (h + 1) % a.val_every == 0:
+                self.validate(h + 1)
             if (h + 1) % a.ckpt_every == 0:
                 self.save(h + 1)
         self.save(n_high)
@@ -236,6 +253,22 @@ class Trainer:
                           "peak_gb_high": peak["high"]}, indent=1))
         if self.wandb:
             self.wandb.finish()
+
+    def validate(self, tag):
+        """Fixed-sample qualitative videos + camera diagnostics (sections 20-22).
+
+        Rank 0 only: every rank holds identical parameters after the all-reduce, so
+        replicating this on both would just duplicate the videos and the W&B payload.
+        """
+        if not self.is_main:
+            return
+        from rsp.validation import run_validation
+        fixed = json.loads((CFG / "fixed_validation_samples.json").read_text())
+        metrics, out = run_validation(self.pipe, self.vggt, fixed, self.args,
+                                      self.step, self.out / "validation", self.wandb)
+        print(f"  [val step {self.step}] " +
+              "  ".join(f"{k}={v:.4g}" for k, v in metrics.items()))
+        print(f"  videos -> {out}")
 
     def log(self, d):
         if not self.is_main:
@@ -289,6 +322,11 @@ def main():
                     help="anchor coverage below this is flagged in the logs (section 12)")
     ap.add_argument("--max-high-steps", type=int, default=400)
     ap.add_argument("--ckpt-every", type=int, default=50)
+    ap.add_argument("--val-every", type=int, default=100,
+                    help="run fixed-sample video logging + camera diagnostics every N HIGH steps (0 disables)")
+    ap.add_argument("--val-steps", type=int, default=8)
+    ap.add_argument("--val-high", type=int, default=4)
+    ap.add_argument("--val-low", type=int, default=4)
     ap.add_argument("--wandb-project", default="wan_vggt_dynamicverse_reshoot")
     ap.add_argument("--wandb-group", default="mid_supervision_ablation_v1")
     ap.add_argument("--world-note", default="2 GPUs per setting via torchrun --nproc_per_node=2")

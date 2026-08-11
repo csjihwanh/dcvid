@@ -24,8 +24,8 @@ import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from rsp.dynamicverse import load_cameras, load_rgb  # noqa: E402
-from rsp.geometry import FrozenVGGT, target_trajectory  # noqa: E402
+from rsp.dynamicverse import load_cameras, load_depth, load_rgb  # noqa: E402
+from rsp.geometry import FrozenVGGT, metric_to_vggt_scale, target_trajectory  # noqa: E402
 from rsp.pipeline import ReshootPipeline  # noqa: E402
 from rsp.warp import render_anchor, unproject_to_world  # noqa: E402
 from rsp.wan_backbone import lora_parameters  # noqa: E402
@@ -139,8 +139,13 @@ def main():
     world.retain_grad()
 
     # ---- retarget the GT trajectory into VGGT's frame (section 10) -------------------
-    R_new, t_new = target_trajectory(E_gt.to(world.dtype), extr.detach().to(E_gt.dtype).float())
+    depth_dv = load_depth(win["path"], idx).cuda()
+    s_scale = metric_to_vggt_scale(depth, depth_dv)
+    R_new, t_new = target_trajectory(E_gt.to(world.dtype), extr.to(world.dtype),
+                                     trans_scale=s_scale.to(world.dtype))
     R_new, t_new = R_new.to(world.dtype), t_new.to(world.dtype)
+    print(f"metric->VGGT translation scale s = {float(s_scale.detach()):.4f} "
+          f"(median depth: VGGT {float(depth.detach().median()):.3f} / DV {float(depth_dv.median()):.3f} m)")
     d0_R = (R_new[0] - extr[0, :3, :3]).abs().max().item()
     d0_t = (t_new[0] - extr[0, :3, 3]).abs().max().item()
     print(f"retarget: frame-0 identity check  dR {d0_R:.2e}  dt {d0_t:.2e}  (must be ~0)")

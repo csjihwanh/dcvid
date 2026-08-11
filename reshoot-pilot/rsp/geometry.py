@@ -7,7 +7,7 @@ import torch.nn as nn
 from vggt_omega.models import VGGTOmega
 from vggt_omega.utils.pose_enc import encoding_to_camera
 
-from .conventions import retarget_trajectory
+from .conventions import relative_to_first, retarget_trajectory
 
 DEFAULT_VGGT_CKPT = "/home/jovyan/data-1/csjihwanh/vggt-omega/checkpoints/vggt_omega_1b_512.pt"
 
@@ -55,15 +55,51 @@ def to_4x4(E34: torch.Tensor) -> torch.Tensor:
     return torch.cat([E34, bottom], dim=-2)
 
 
-def target_trajectory(E_gt_w2c: torch.Tensor, E_vggt_w2c_34: torch.Tensor):
+def metric_to_vggt_scale(depth_vggt: torch.Tensor, depth_dv: torch.Tensor) -> torch.Tensor:
+    """s = median(D_VGGT) / median(D_DynamicVerse).
+
+    DynamicVerse depth is metric (metres); VGGT's reconstruction is fixed only up to an
+    arbitrary per-clip scale. Rotations transfer between the two frames unchanged, but a
+    translation does not: transplanting a 0.5 m DynamicVerse baseline as "0.5 VGGT units"
+    silently rescales the whole reshoot by an arbitrary factor. Matching the median depths
+    puts the GT translation into VGGT units before it is applied.
+    """
+    med_v = depth_vggt.median()
+    med_d = depth_dv.median()
+    return med_v / med_d.clamp(min=1e-6)
+
+
+def target_trajectory(E_gt_w2c: torch.Tensor, E_vggt_w2c_34: torch.Tensor,
+                      trans_scale: torch.Tensor | float = 1.0):
     """Retarget the DynamicVerse trajectory into VGGT's frame (section 10).
 
     E'_t = (E_t^GT (E_0^GT)^-1) E_0^VGGT, so E'_0 == E_0^VGGT and only the *relative*
     GT motion is transplanted. Absolute DynamicVerse matrices are meaningless in VGGT's
     reconstruction frame and must never be used directly.
 
-    Returns (R_new (S,3,3), t_new (S,3)) as world-to-camera, ready for the splatter.
+    `trans_scale` converts the relative GT translation from metres into VGGT world units
+    (see metric_to_vggt_scale). It multiplies only the translation block of Delta E: the
+    rotation is scale-free, and scaling it would not even be a rotation any more.
+
+    E_vggt_w2c_34 is NOT detached here. E_0^VGGT is the gauge the target trajectory is
+    expressed in, and the same matrix is used to unproject the source geometry; cutting
+    the gradient on one side but not the other lets the two drift apart, and it also
+    severs part of the V_mid -> VGGT -> C'_t -> A chain that section 26 protects.
+
+    Returns (R_new (S,3,3), t_new (S,3)) world-to-camera, ready for the splatter.
     """
-    E0_vggt = to_4x4(E_vggt_w2c_34[:1])[0].to(E_gt_w2c.dtype)
-    E_new = retarget_trajectory(E_gt_w2c, E0_vggt)
-    return E_new[:, :3, :3].contiguous(), E_new[:, :3, 3].contiguous()
+    R0 = E_vggt_w2c_34[0, :3, :3].to(E_gt_w2c.dtype)
+    t0 = E_vggt_w2c_34[0, :3, 3].to(E_gt_w2c.dtype)
+
+    delta = relative_to_first(E_gt_w2c)
+    dR = delta[:, :3, :3]
+    s = trans_scale if torch.is_tensor(trans_scale) else torch.tensor(
+        float(trans_scale), device=E_gt_w2c.device, dtype=E_gt_w2c.dtype)
+    dt = delta[:, :3, 3] * s.to(delta.dtype)
+
+    # [dR|dt] @ [R0|t0] written out. Building the 4x4 and assigning into a slice would
+    # be an in-place write on a tensor the graph needs, which autograd rejects now that
+    # E_0^VGGT is differentiable.
+    R_new = dR @ R0
+    t_new = torch.einsum("sij,j->si", dR, t0) + dt
+    return R_new.contiguous(), t_new.contiguous()

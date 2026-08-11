@@ -1,0 +1,77 @@
+{
+  "config": {
+    "frames": 17,
+    "height": 256,
+    "width": 448,
+    "steps": 2,
+    "lora_rank": 16,
+    "out": "/home/jovyan/data-1/csjihwanh/reshoot-pilot/outputs/stage_bc.json"
+  },
+  "parameter_report": {
+    "wan_transformer_total": 4999787712,
+    "wan_vae_total": 704688668,
+    "frozen_total": 5704476380,
+    "lora_params": 23592960,
+    "lora_tensors": 480,
+    "lora_sites": 240,
+    "adapter_params": 605184,
+    "trainable_total": 24198144,
+    "trainable_pct_of_backbone": 0.424195708563877
+  },
+  "latent_shape": [
+    48,
+    5,
+    16,
+    28
+  ],
+  "vae_encode_grad": {
+    "name": "d(enc)/d(video)",
+    "status": "ok",
+    "absmean": 3.4425390822434565e-06,
+    "absmax": 8.916854858398438e-05,
+    "norm": 0.011794553138315678,
+    "nonzero_pct": 99.98475313186646,
+    "finite_pct": 100.0
+  },
+  "vae_decode_grad": {
+    "name": "d(dec)/d(latent)",
+    "status": "ok",
+    "absmean": 3.946006017940817e-06,
+    "absmax": 5.412101745605469e-05,
+    "norm": 0.002390718087553978,
+    "nonzero_pct": 100.0,
+    "finite_pct": 100.0
+  },
+  "sampler_grads": [
+    {
+      "name": "d L / d V_mid (pixels)",
+      "status": "ok",
+      "absmean": 1.36384898041797e-07,
+      "absmax": 1.014692657008709e-06,
+      "norm": 0.00041347063961438835,
+      "nonzero_pct": 99.99998807907104,
+      "finite_pct": 100.0
+    },
+    {
+      "name": "d L / d V_mid (latent)",
+      "status": "ok",
+      "absmean": 2.406581415925757e-06,
+      "absmax": 5.650520324707031e-05,
+      "norm": 0.0011697469744831324,
+      "nonzero_pct": 100.0,
+      "finite_pct": 100.0
+    },
+    {
+      "name": "d L / d LoRA (shared)",
+      "status": "ok",
+      "absmean": 6.646300221291312e-08,
+      "absmax": 1.695007085800171e-05,
+      "norm": 0.0009740288951434195,
+      "nonzero_pct": 49.97560381889343,
+      "finite_pct": 100.0
+    }
+  ],
+  "lora_tensors_with_grad": 240,
+  "peak_gpu_gb": 52.109300224,
+  "passed": true
+}
