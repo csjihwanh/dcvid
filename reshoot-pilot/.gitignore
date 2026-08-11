@@ -1,0 +1,8 @@
+# run artifacts: checkpoints and videos are large and regenerable
+outputs/*/ckpt/
+outputs/*/wandb/
+outputs/**/*.mp4
+outputs/*.log
+__pycache__/
+*.pyc
+*.egg-info/

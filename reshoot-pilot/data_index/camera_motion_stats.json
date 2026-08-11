@@ -1,0 +1,61 @@
+{
+ "config": {
+  "root": "/home/jovyan/data-1/csjihwanh/dataset/DynamicVerse",
+  "out": "/home/jovyan/data-1/csjihwanh/reshoot-pilot/data_index",
+  "window": 17,
+  "stride": 8,
+  "low_q": 0.28,
+  "high_q": 0.72,
+  "val_frac": 0.15,
+  "seed": 0
+ },
+ "n_clips": 368,
+ "n_windows": 1820,
+ "rejects": {
+  "no camera.npz": 8
+ },
+ "by_subset": {
+  "DAVIS": 86,
+  "SAV": 282
+ },
+ "thresholds": {
+  "low_q": 0.28,
+  "high_q": 0.72,
+  "low_max_score": 0.004609032523473733,
+  "high_min_score": 0.024396527361440996
+ },
+ "splits": {
+  "low_camera_train": {
+   "n": 441,
+   "clips": 141,
+   "motion_score_mean": 0.002389053812383221,
+   "motion_score_median": 0.0024223716158210664,
+   "d_trans_norm_mean": 0.0004749486425678718,
+   "d_rot_deg_mean": 0.10967014901563864
+  },
+  "high_camera_train": {
+   "n": 425,
+   "clips": 128,
+   "motion_score_mean": 0.05511726407736195,
+   "motion_score_median": 0.04472496355093104,
+   "d_trans_norm_mean": 0.019491223980475546,
+   "d_rot_deg_mean": 2.0412217637370613
+  },
+  "low_camera_val": {
+   "n": 69,
+   "clips": 23,
+   "motion_score_mean": 0.0021056865673113657,
+   "motion_score_median": 0.0019421414832402418,
+   "d_trans_norm_mean": 0.0005161714984898632,
+   "d_rot_deg_mean": 0.09107250541421598
+  },
+  "high_camera_val": {
+   "n": 85,
+   "clips": 24,
+   "motion_score_mean": 0.06307135067145858,
+   "motion_score_median": 0.04384720038649893,
+   "d_trans_norm_mean": 0.022215230896136987,
+   "d_rot_deg_mean": 2.340883256232037
+  }
+ }
+}
