@@ -191,7 +191,7 @@ def main():
 
     for p in pipe.trainable_parameters():
         p.grad = None
-    loss.backward()
+    loss.backward(retain_graph=True)   # three attribution re-runs still need this graph
     peak = torch.cuda.max_memory_allocated() / 1e9
 
     lp = lora_parameters(pipe.model)
@@ -228,6 +228,40 @@ def main():
     lora_ok = lora_rec["status"] == "ok"
     v_mid_norm = v_mid_rec.get("norm", 0.0)
 
+    # ---- path attribution ----------------------------------------------------------------
+    # A.detach() cuts BOTH routes from V_mid into the anchor at once:
+    #   colour   V_mid -> RGB values carried by the splat weights -> A
+    #   geometry V_mid -> VGGT -> depth/pose -> projected coords -> A
+    # So it shows the loss reaches V_mid through the anchor, but not that it reaches it
+    # through the reconstruction. The decisive run is detach_colors: with the trivial RGB
+    # copy removed, any surviving dL/dV_mid can only have travelled through VGGT.
+    def rerun(**kw):
+        v_mid.grad = None
+        for q in pipe.trainable_parameters():
+            q.grad = None
+        A2, alpha2, _ = render_anchor(v_mid, world, R_new, t_new, intr,
+                                      sigma=args.sigma, radius=args.splat_radius, **kw)
+        z2 = pipe.encode_video(A2.clamp(0, 1))
+        a2 = F.interpolate(alpha2[None, None].float(), size=tuple(z2.shape[-3:]),
+                           mode="trilinear", align_corners=False)[0]
+        l2, _ = pipe.flow_loss(gt_lat, ctx, seed=0, anchor=z2[None], anchor_alpha=a2[None])
+        l2.backward(retain_graph=True)
+        return gstat("dL/d V_mid", v_mid)
+
+    print(f"\n{'-'*104}\npath attribution (each re-runs forward+backward)\n{'-'*104}")
+    r_geom = rerun(detach_colors=True)
+    print("  colours detached (GEOMETRY path only)")
+    show(r_geom)
+    r_col = rerun(detach_geometry=True)
+    print("  geometry detached (COLOUR path only)")
+    show(r_col)
+    geom_norm = r_geom.get("norm", 0.0) if r_geom["status"] != "NO GRAD" else 0.0
+    col_norm = r_col.get("norm", 0.0) if r_col["status"] != "NO GRAD" else 0.0
+    geometry_mediated = bool(geom_norm > 0 and r_geom["status"] == "ok")
+    print(f"\n  geometry-only |dL/dV_mid| : {geom_norm:.6e}   <- must be > 0")
+    print(f"  colour-only   |dL/dV_mid| : {col_norm:.6e}")
+    print(f"  gradient is geometry-mediated : {geometry_mediated}")
+
     # ---- ablation: detach the anchor ---------------------------------------------------
     print(f"\n{'-'*104}\nablation: A.detach() before the completion stage\n{'-'*104}")
     v_mid.grad = None
@@ -247,7 +281,8 @@ def main():
     print(f"  gradient collapses when the anchor is cut : {collapsed}"
           f"   <- proves the geometry path, not a shortcut")
 
-    ok = bool(v_mid_ok and lora_ok and collapsed and coverage >= args.min_coverage)
+    ok = bool(v_mid_ok and lora_ok and collapsed and geometry_mediated
+              and coverage >= args.min_coverage)
 
     report = {
         "graph": "L_final -> Wan(completion) -> A -> warp -> VGGT -> V_mid -> Wan(gen) -> LoRA",
@@ -260,9 +295,13 @@ def main():
         "gradients": recs,
         "ablation_detached_anchor": {"record": r_det, "attached_norm": v_mid_norm,
                                      "detached_norm": det_norm, "collapsed": bool(collapsed)},
+        "path_attribution": {"geometry_only": r_geom, "colour_only": r_col,
+                             "geometry_only_norm": geom_norm, "colour_only_norm": col_norm,
+                             "geometry_mediated": geometry_mediated},
         "peak_gpu_gb": peak,
         "success_dL_dVmid_nonzero": bool(v_mid_ok),
         "success_lora_grad_nonzero": bool(lora_ok),
+        "success_geometry_mediated": bool(geometry_mediated),
         "passed": ok,
     }
     (out / "gradient_verification.json").write_text(json.dumps(report, indent=2))

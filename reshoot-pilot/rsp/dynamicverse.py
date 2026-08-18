@@ -1,9 +1,14 @@
 """DynamicVerse clip discovery, metadata and window extraction.
 
 Only clips carrying `camera.npz` are usable here: the experiment reshoots along a
-supplied camera trajectory, so a clip without cameras has no C_GT. On this machine
-that is DAVIS (86) + SAV (282); MVS-Synth, dynamic_replica and MOSE ship rgb/depth/
-masks but no camera.npz and are skipped with a counted reason rather than silently.
+supplied camera trajectory, so a clip without cameras has no C_GT. In the full release
+that is DAVIS, MOSE, SAV, VOST, dynpose-100k, spring, uvo and youtube_vis; MVS-Synth,
+dynamic_replica and point_odyssey ship rgb/depth/masks but no camera.npz and are
+skipped with a counted reason rather than silently.
+
+`discover_clips` below is the serial reference implementation, kept for small scans and
+tests. scripts/build_index.py does the real scan in a process pool -- the full release
+is ~84k clips on a saturated GPFS mount, where a serial walk is entirely IO-blocked.
 
 All camera matrices leave this module as **world-to-camera** (see rsp.conventions).
 """
@@ -17,10 +22,11 @@ import numpy as np
 import torch
 from PIL import Image
 
-from .conventions import DEPTH_PNG_TO_METRES, DYNAMICVERSE_POSES_ARE, to_w2c
+from .conventions import DEPTH_PNG_TO_METRES, pose_convention_for, to_w2c
 
-DEFAULT_ROOT = Path("/home/jovyan/data-1/csjihwanh/dataset/DynamicVerse")
-SUBSETS_WITH_CAMERAS = ("DAVIS", "SAV")
+DEFAULT_ROOT = Path("/home/jovyan/data/csjihwanh/dataset/dynamicverse")
+SUBSETS_WITH_CAMERAS = ("DAVIS", "MOSE", "SAV", "VOST", "dynpose-100k",
+                        "spring", "uvo", "youtube_vis")
 
 
 @dataclass
@@ -99,7 +105,10 @@ def load_cameras(clip_dir: Path) -> tuple[torch.Tensor, torch.Tensor]:
     cam = np.load(Path(clip_dir) / "camera.npz")
     poses = torch.from_numpy(np.asarray(cam["poses"])).double()
     K = torch.from_numpy(np.asarray(cam["intrinsics"])).double()
-    return to_w2c(poses, DYNAMICVERSE_POSES_ARE), K
+    if K.dim() == 2:
+        # dynpose-100k stores one shared intrinsic matrix instead of one per frame
+        K = K[None].expand(poses.shape[0], 3, 3).contiguous()
+    return to_w2c(poses, pose_convention_for(clip_dir)), K
 
 
 def load_depth(clip_dir: Path, indices) -> torch.Tensor:

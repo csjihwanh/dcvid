@@ -6,3 +6,12 @@ outputs/*.log
 __pycache__/
 *.pyc
 *.egg-info/
+.wandb_netrc
+
+# derived indices: rebuilt by scripts/build_index_*.py, hundreds of MB each
+data_index_spatialvid/
+data_index_spatialvid_modest/
+data_index_dynpose_modest/
+data_index_12db_backup/
+archive/
+wandb/

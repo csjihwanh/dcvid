@@ -31,10 +31,40 @@ from __future__ import annotations
 import torch
 
 # Resolved empirically by scripts/test_conventions.py -- see that script's report.
-# One of {"c2w", "w2c"}.
-DYNAMICVERSE_POSES_ARE = "c2w"
+#
+# THE CONVENTION IS NOT UNIFORM ACROSS DYNAMICVERSE. Photometric reprojection on static
+# pixels votes decisively c2w for DAVIS, SAV, MOSE, VOST, uvo, youtube_vis and spring,
+# but dynpose-100k votes 28:7 the other way (frame gap 8, discrimination ratio > 1.25).
+# dynpose-100k is also the only subset storing 3x4 poses and a single shared intrinsic
+# matrix, so it is plainly a different export path. Treating it as c2w would invert the
+# trajectory of 95% of the corpus while every assertion still passed.
+DYNAMICVERSE_POSES_ARE = "c2w"                     # default / all other subsets
+POSE_CONVENTION_BY_SUBSET = {"dynpose-100k": "w2c"}
+
+
+def pose_convention_for(clip_dir) -> str:
+    """Convention for a clip, keyed on its subset directory name."""
+    from pathlib import Path as _P
+    subset = _P(clip_dir).resolve().parent.name
+    return POSE_CONVENTION_BY_SUBSET.get(subset, DYNAMICVERSE_POSES_ARE)
 
 DEPTH_PNG_TO_METRES = 1.0 / 1000.0
+
+
+def promote_to_4x4(E: torch.Tensor) -> torch.Tensor:
+    """Accept (...,3,4) or (...,4,4) and return (...,4,4).
+
+    DynamicVerse is not uniform: DAVIS/SAV/MOSE/VOST/uvo/youtube_vis/spring store 4x4
+    poses, while dynpose-100k stores the 3x4 block with the [0,0,0,1] row implied.
+    Both mean the same rigid transform, so they are normalised here rather than being
+    rejected as malformed.
+    """
+    assert E.shape[-2:] in ((3, 4), (4, 4)), f"expected (...,3,4) or (...,4,4), got {tuple(E.shape)}"
+    if E.shape[-2] == 4:
+        return E
+    bottom = torch.zeros(*E.shape[:-2], 1, 4, device=E.device, dtype=E.dtype)
+    bottom[..., 0, 3] = 1.0
+    return torch.cat([E, bottom], dim=-2)
 
 
 def invert_rigid(E: torch.Tensor) -> torch.Tensor:
@@ -55,11 +85,27 @@ def invert_rigid(E: torch.Tensor) -> torch.Tensor:
 
 def to_w2c(E: torch.Tensor, source: str) -> torch.Tensor:
     """Normalise a batch of camera matrices to world-to-camera."""
+    E = promote_to_4x4(E)
     if source == "w2c":
         return E
     if source == "c2w":
         return invert_rigid(E)
     raise ValueError(f"source must be 'c2w' or 'w2c', got {source!r}")
+
+
+def apply_pose_scale(E_w2c: torch.Tensor, scale: float) -> torch.Tensor:
+    """Rescale a world-to-camera trajectory by `scale`, acting on the camera path.
+
+    Scaling must be applied to the camera centres, not to the raw w2c translation: for
+    (R, t) the centre is C = -R^T t, so a path scaled by s needs t' = s t with R fixed.
+    Used to convert dynpose-100k's COLMAP-gauge poses into the clip's metric scale, which
+    is recovered per clip by scripts/qc_scan.py.
+    """
+    if scale == 1.0:
+        return E_w2c
+    out = E_w2c.clone()
+    out[..., :3, 3] = out[..., :3, 3] * scale
+    return out
 
 
 def camera_centres(E_w2c: torch.Tensor) -> torch.Tensor:

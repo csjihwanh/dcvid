@@ -11,6 +11,14 @@ answering the two questions the experiment is for:
   2. does the reshoot follow the target trajectory more closely?
 
 Both settings are evaluated on the SAME fixed validation clips with the SAME seed.
+
+--config-dir chooses which frozen validation set to score against, which is what makes
+a cross-run comparison honest. Two runs trained on different indices each carry their
+own val set, so their in-run numbers differ for at least three reasons at once (data,
+val set, --val-steps). Scoring both checkpoints here, at one --val-steps, against one
+--config-dir, leaves only the training data varying. Scoring them against BOTH config
+dirs additionally separates "better on the data we selected for" from "worse on the
+data we filtered out".
 """
 from __future__ import annotations
 
@@ -41,6 +49,10 @@ def main():
                     help="sampler steps for validation (no gradient, so more is affordable)")
     ap.add_argument("--val-high", type=int, default=6)
     ap.add_argument("--val-low", type=int, default=6)
+    ap.add_argument("--val-videos", type=int, default=4,
+                    help="qualitative videos for this many clips, spread across the set")
+    ap.add_argument("--config-dir", type=Path, default=ROOT / "configs",
+                    help="directory holding fixed_validation_samples.json to score against")
     ap.add_argument("--lora-rank", type=int, default=16)
     ap.add_argument("--adapter-depth", type=int, default=1)
     ap.add_argument("--sigma", type=float, default=1.1)
@@ -68,7 +80,9 @@ def main():
     print(f"  restored {n_loaded} LoRA tensors, adapter OK "
           f"(unexpected keys: {len(missing.unexpected_keys)})")
 
-    fixed = json.loads((ROOT / "configs/fixed_validation_samples.json").read_text())
+    fixed = json.loads((args.config_dir / "fixed_validation_samples.json").read_text())
+    print(f"  scoring against {args.config_dir}/fixed_validation_samples.json "
+          f"({len(fixed['high'])} HIGH, {len(fixed['low'])} LOW) at --val-steps {args.val_steps}")
     metrics, out = run_validation(pipe, vggt, fixed, args, int(ckpt.get("step", 0)),
                                   out_root, wandb_run=None)
 
